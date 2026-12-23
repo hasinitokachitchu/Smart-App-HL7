@@ -1,8 +1,8 @@
 VaxTrack — Patient-Facing Vaccination Dashboard
 
-• Live App (Launch URL): [github.io](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html)
-• App Home (OAuth Redirect Target):  https://hasinitokachitchu.github.io/Smart-App-HL7/
-• GitHub Repository: [github.com](https://github.com/hasinitokachitchu/Smart-App-HL7)
+Live App (Launch URL): [github.io](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html)
+App Home (OAuth Redirect Target):  https://hasinitokachitchu.github.io/Smart-App-HL7/
+GitHub Repository: [github.com](https://github.com/hasinitokachitchu/Smart-App-HL7)
 
 Launch & Testing Instructions
 
@@ -11,9 +11,9 @@ Launch & Testing Instructions
 3. Select a synthetic demo patient (for example, Abdel Koop) and click Select, then Approve on the consent screen.
 4. Look for the VaxTrack — Vaccination dashboard header along with the patient's name, date of birth, and My Vaccination Records table at the top of the screen—this confirms you are signed in.
 5. First actions to try:
-	• Filter vaccinations: In My Vaccination Records, type a vaccine name into the search box or select a year from the Year dropdown to filter the displayed records, then click Clear filters to restore the full list.
-	• Browse summary tabs: Under Other Health Summary Details, click between the All, Conditions, Allergies, Medications, and Labs tabs to inspect additional clinical records.
-	• Generate a SMART Health Link: Scroll down to the SMART Health Link section and click Create health link. A scannable QR code and SMART Health Link (shlink:/...) will appear, allowing any compatible viewer to inspect the patient's International Patient Summary (IPS).
+- Filter vaccinations: In My Vaccination Records, type a vaccine name into the search box or select a year from the Year dropdown to filter the displayed records, then click Clear filters to restore the full list.
+- Browse summary tabs: Under Other Health Summary Details, click between the All, Conditions, Allergies, Medications, and Labs tabs to inspect additional clinical records.
+- Generate a SMART Health Link: Scroll down to the SMART Health Link section and click Create health link. A scannable QR code and SMART Health Link (shlink:/...) will appear, allowing any compatible viewer to inspect the patient's International Patient Summary (IPS).
 
 1. Working App and Clear Purpose
 
