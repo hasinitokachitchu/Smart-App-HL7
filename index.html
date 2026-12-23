@@ -8,47 +8,293 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f2f6f7; color: #18333d; font: 16px/1.5 system-ui, sans-serif; }
-    header { background: #124b55; color: white; padding: 1rem 1.25rem; }
-    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.55rem; font-weight: 750; letter-spacing: -.04em; }
-    .brand-logo { width: 2.5rem; height: 2.8rem; flex: none; }
-    .header-inner { max-width: 64rem; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .sign-out-box { border: 1px solid #a8d7db; border-radius: 999px; padding: .25rem; }
-    .sign-out-box button { background: white; color: #124b55; border-radius: 999px; font-weight: 650; }
-    [hidden] { display: none !important; }
-    .welcome { max-width: 39rem; margin: 3.5rem auto; padding: 2.5rem; text-align: center; }
-    .welcome .brand { color: #124b55; margin-bottom: 1.2rem; }
-    .welcome .eyebrow { text-transform: none; background: #eaf3f3; color: #12675f; display: inline-block; padding: .35rem .75rem; border-radius: 999px; }
-    .welcome h1 { margin-top: 1rem; }
-    .primary-link { display: inline-block; background: #12675f; color: white; text-decoration: none; border-radius: 8px; padding: .8rem 1.2rem; font-weight: 650; }
-    .welcome footer { border-top: 1px solid #d4e1e4; margin-top: 1.5rem; padding-top: 1rem; font-size: .9rem; }
-    .demographics { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0; }
-    .demographics dt { color: #48616a; font-size: .9rem; font-weight: 650; }
-    .demographics dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
-    main { max-width: 66.5rem; margin: 2rem auto; padding: 0 1.25rem; }
-    h1, h2, h3 { line-height: 1.25; }
-    h1 { margin: 0 0 .4rem; font-size: 2rem; }
-    h2 { margin: 0 0 1rem; font-size: 1.4rem; }
-    h3 { font-size: 1.05rem; margin-bottom: .4rem; }
-    .card { background: white; border: 1px solid #d4e1e4; border-radius: 14px; padding: 1.4rem; margin: 1.2rem 0; box-shadow: 0 2px 8px #18333d08; }
-    .featured { border-top: 4px solid #168278; }
-    .eyebrow { color: #43636d; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .muted { color: #48616a; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: .8rem .65rem; border-bottom: 1px solid #dce6e8; vertical-align: top; }
-    th { background: #eaf3f3; font-size: .9rem; }
-    ul { padding-left: 1.2rem; }
-    a { color: #086c69; }
-    button { background: #12675f; color: white; border: 0; border-radius: 8px; padding: .7rem 1rem; cursor: pointer; font: inherit; }
-    textarea { width: 100%; min-height: 6rem; font: inherit; }
-    .error { color: #8a1f1f; }
-    #qr { display: none; margin-top: .75rem; }
-    :focus-visible { outline: 3px solid #168278; outline-offset: 3px; }
+
+    body {
+      margin: 0;
+      background: #f2f6f7;
+      color: #18333d;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    header {
+      background: #124b55;
+      color: white;
+      padding: 1rem 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: 1.55rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.8rem;
+      flex: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tagline {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.4;
+    }
+
+    .header-inner {
+      max-width: 64rem;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sign-out-box {
+      border: 1px solid #a8d7db;
+      border-radius: 999px;
+      padding: .25rem;
+    }
+
+    .sign-out-box button {
+      background: white;
+      color: #124b55;
+      border-radius: 999px;
+      font-weight: 650;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .welcome-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .welcome {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto !important;
+      text-align: center;
+      padding: 2.5rem;
+    }
+
+    .welcome .brand {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      align-items: center;
+      color: #124b55;
+      margin-bottom: 1.2rem;
+    }
+
+    .welcome .brand-logo {
+      width: 4rem;
+      height: 4.5rem;
+    }
+
+    .welcome h1 {
+      margin-top: 1rem;
+    }
+
+    .primary-link {
+      display: inline-block;
+      background: #12675f;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: .8rem 1.2rem;
+      font-weight: 650;
+    }
+
+    .welcome footer {
+      border-top: 1px solid #d4e1e4;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      font-size: .9rem;
+    }
+
+    .demographics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .demographics dt {
+      color: #48616a;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .demographics dd {
+      margin: .15rem 0 0;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #record {
+      max-width: 66.5rem;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    #error {
+      max-width: 64rem;
+      margin: 1rem auto;
+      padding: 0 1rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin: 0 0 .4rem;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: .4rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d4e1e4;
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin: 1.2rem 0;
+      box-shadow: 0 2px 8px #18333d08;
+    }
+
+    .featured {
+      border-top: 4px solid #168278;
+    }
+
+    .eyebrow {
+      color: #43636d;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: #48616a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: .8rem .65rem;
+      border-bottom: 1px solid #dce6e8;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eaf3f3;
+      font-size: .9rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    a {
+      color: #086c69;
+    }
+
+    button {
+      background: #12675f;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 6rem;
+      font: inherit;
+    }
+
+    .error {
+      color: #8a1f1f;
+    }
+
+    #qr {
+      display: none;
+      margin-top: .75rem;
+    }
+
+    :focus-visible {
+      outline: 3px solid #168278;
+      outline-offset: 3px;
+    }
+
+    .dashboard-nav {
+      display: flex;
+      gap: .4rem;
+      overflow-x: auto;
+      padding: .3rem .3rem .7rem;
+      border-bottom: 1px solid #d4e1e4;
+    }
+
+    .dashboard-nav button {
+      flex: 0 0 auto;
+      background: #eaf3f3;
+      color: #124b55;
+    }
+
+    .dashboard-nav button[aria-selected="true"] {
+      background: #12675f;
+      color: white;
+    }
+
+    .dashboard-panel:focus-visible {
+      outline-offset: 2px;
+    }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: flex-end;
       gap: .85rem;
       margin-bottom: 1rem;
       padding: 1rem;
@@ -56,18 +302,27 @@
       border: 1px solid #d4e1e4;
       border-radius: 10px;
     }
+
     .filter-field {
       display: flex;
       flex-direction: column;
       gap: .3rem;
     }
-    .filter-field.search-field { flex: 1 1 15rem; }
-    .filter-field.year-field { flex: 0 1 10rem; }
+
+    .filter-field.search-field {
+      flex: 1 1 15rem;
+    }
+
+    .filter-field.year-field {
+      flex: 0 1 10rem;
+    }
+
     .filter-field label {
       font-size: .9rem;
       font-weight: 600;
       color: #43636d;
     }
+
     .filter-field input,
     .filter-field select {
       width: 100%;
@@ -79,6 +334,7 @@
       color: #18333d;
       font: inherit;
     }
+
     .filter-empty {
       padding: 1.5rem 1rem;
       text-align: center;
@@ -86,7 +342,10 @@
       border-radius: 10px;
       margin-top: .75rem;
     }
-    .filter-empty p { margin: 0 0 .75rem; }
+
+    .filter-empty p {
+      margin: 0 0 .75rem;
+    }
 
     .summary-tabs {
       display: flex;
@@ -96,6 +355,7 @@
       padding: .25rem .25rem .5rem;
       margin-bottom: 1rem;
     }
+
     .summary-tabs button {
       flex: 0 0 auto;
       background: #eaf3f3;
@@ -103,43 +363,74 @@
       padding: .55rem .8rem;
       border: 1px solid transparent;
     }
+
     .summary-tabs button[aria-selected="true"] {
       background: #12675f;
       color: white;
     }
-    .details { display: grid; gap: 1rem; }
-    .details > [hidden] { display: none; }
+
+    .details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .details > [hidden] {
+      display: none;
+    }
 
     @media (max-width: 480px) {
-      .filter-field.year-field { flex: 1 1 100%; }
-      .welcome { margin: 1.5rem auto; padding: 1.5rem; }
+      .filter-field.year-field {
+        flex: 1 1 100%;
+      }
+
+      .welcome {
+        padding: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="0" height="0"
+       aria-hidden="true"
+       style="position:absolute">
     <symbol id="vaxtrack-mark" viewBox="0 0 48 54">
-      <path d="M24 2 44 9v17c0 12-8 20-20 26C12 46 4 38 4 26V9Z"
-            fill="#0e7490" stroke="#5ee0d0" stroke-width="2"/>
-      <path d="m13 28 7 7 15-17"
-            fill="none" stroke="#e4fffa" stroke-width="4"
-            stroke-linecap="round" stroke-linejoin="round"/>
+      <path
+        d="M24 2 44 9v17c0 12-8 20-20 26C12 46 4 38 4 26V9Z"
+        fill="#0e7490"
+        stroke="#5ee0d0"
+        stroke-width="2"
+      />
+      <path
+        d="m13 28 7 7 15-17"
+        fill="none"
+        stroke="#e4fffa"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
       <g transform="translate(14 11) rotate(-35 8 5)"
-         fill="none" stroke="#83f0de" stroke-width="2"
+         fill="none"
+         stroke="#83f0de"
+         stroke-width="2"
          stroke-linecap="round">
         <path d="M2 5h11M5 2v6M13 2v6M13 5h5"/>
       </g>
     </symbol>
   </svg>
 
-  <header>
+  <header id="dashboard-header" hidden>
     <div class="header-inner">
       <div class="brand">
         <svg class="brand-logo" aria-hidden="true">
           <use href="#vaxtrack-mark"/>
         </svg>
-        <span>VaxTrack</span>
+        <span class="brand-text">
+          <span>VaxTrack</span>
+          <span class="tagline">Never Lose Track of a Dose</span>
+        </span>
       </div>
+
       <div class="sign-out-box" id="sign-out-box" hidden>
         <button type="button" id="sign-out">Sign Out</button>
       </div>
@@ -147,52 +438,65 @@
   </header>
 
   <main>
-    <section id="signed-out" class="card welcome">
-      <div class="brand">
-        <svg class="brand-logo" aria-hidden="true">
-          <use href="#vaxtrack-mark"/>
-        </svg>
-        <span>VaxTrack</span>
-      </div>
+    <div class="welcome-screen" id="welcome-screen">
+      <section id="signed-out" class="card welcome">
+        <div class="brand">
+          <svg class="brand-logo" aria-hidden="true">
+            <use href="#vaxtrack-mark"/>
+          </svg>
 
-      <div class="eyebrow">Your vaccination records, in one place</div>
-      <h1>Welcome to VaxTrack</h1>
+          <span class="brand-text">
+            <span>VaxTrack</span>
+            <span class="tagline">Never Lose Track of a Dose</span>
+          </span>
+        </div>
 
-      <p>Welcome! Your vaccination history, upcoming reminders, and shareable health summary are available after you securely sign in through your healthcare system. Continue when you’re ready to choose your patient record.</p>
+        <h1>Welcome to VaxTrack</h1>
 
-      <p>
-        <a class="primary-link" href="./launch.html">Continue to secure sign-in</a>
-      </p>
+        <p>Sign in through your healthcare system to view your vaccination history, upcoming reminders, and shareable health summary.</p>
 
-      <footer class="muted">
-        Your health information is accessed read-only through your healthcare system’s secure SMART on FHIR sign-in.
-      </footer>
-    </section>
+        <p>
+          <a class="primary-link" href="./launch.html">
+            Continue to secure sign-in
+          </a>
+        </p>
+
+        <footer class="muted">
+          Read-only access via SMART on FHIR.
+        </footer>
+      </section>
+    </div>
 
     <section id="record" hidden>
       <section class="card" aria-labelledby="demographics-title">
         <h1 id="demographics-title">Patient Demographics</h1>
+
         <dl class="demographics">
           <div>
             <dt>Full Name</dt>
             <dd id="identity"></dd>
           </div>
+
           <div>
             <dt>Date of Birth</dt>
             <dd id="birth-date"></dd>
           </div>
+
           <div>
             <dt>Age</dt>
             <dd id="patient-age"></dd>
           </div>
+
           <div>
             <dt>Gender</dt>
             <dd id="patient-gender"></dd>
           </div>
+
           <div>
             <dt>Phone/Contact</dt>
             <dd id="patient-contact"></dd>
           </div>
+
           <div>
             <dt>Address</dt>
             <dd id="patient-address"></dd>
@@ -200,125 +504,313 @@
         </dl>
       </section>
 
-      <section class="card featured">
-        <h2>My Vaccination Records</h2>
+      <nav class="dashboard-nav"
+           role="tablist"
+           aria-label="Dashboard sections">
 
-        <div class="filter-bar" role="group" aria-label="Filter vaccination records">
-          <div class="filter-field search-field">
-            <label for="vaccine-search">Vaccine name</label>
-            <input
-              type="search"
-              id="vaccine-search"
-              placeholder="Search by vaccine name..."
-              autocomplete="off"
-              aria-controls="immunizations"
-            >
+        <button type="button"
+                role="tab"
+                id="nav-0"
+                aria-controls="section-0"
+                aria-selected="true"
+                tabindex="0">
+          My Vaccination Records
+        </button>
+
+        <button type="button"
+                role="tab"
+                id="nav-1"
+                aria-controls="section-1"
+                aria-selected="false"
+                tabindex="-1">
+          Upcoming Vaccinations &amp; Reminders
+        </button>
+
+        <button type="button"
+                role="tab"
+                id="nav-2"
+                aria-controls="section-2"
+                aria-selected="false"
+                tabindex="-1">
+          History of Visits &amp; Reasons
+        </button>
+
+        <button type="button"
+                role="tab"
+                id="nav-3"
+                aria-controls="section-3"
+                aria-selected="false"
+                tabindex="-1">
+          Other Health Summary Details
+        </button>
+
+        <button type="button"
+                role="tab"
+                id="nav-4"
+                aria-controls="section-4"
+                aria-selected="false"
+                tabindex="-1">
+          SMART Health Link (Share)
+        </button>
+      </nav>
+
+      <!-- Vaccination records -->
+
+      <div class="dashboard-panel"
+           id="section-0"
+           role="tabpanel"
+           aria-labelledby="nav-0"
+           tabindex="0">
+
+        <section class="card featured">
+          <h2>My Vaccination Records</h2>
+
+          <div class="filter-bar"
+               role="group"
+               aria-label="Filter vaccination records">
+
+            <div class="filter-field search-field">
+              <label for="vaccine-search">Vaccine name</label>
+
+              <input
+                type="search"
+                id="vaccine-search"
+                placeholder="Search by vaccine name..."
+                autocomplete="off"
+                aria-controls="immunizations"
+              >
+            </div>
+
+            <div class="filter-field year-field">
+              <label for="vaccine-year">Year</label>
+
+              <select id="vaccine-year"
+                      aria-controls="immunizations">
+                <option value="">All Years</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-vaccine-filters">
+              Clear filters
+            </button>
           </div>
-          <div class="filter-field year-field">
-            <label for="vaccine-year">Year</label>
-            <select id="vaccine-year" aria-controls="immunizations">
-              <option value="">All Years</option>
-            </select>
+
+          <div class="table-wrap" id="vaccination-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Vaccine Name</th>
+                  <th scope="col">Date Administered</th>
+                  <th scope="col">Status/Dose</th>
+                </tr>
+              </thead>
+
+              <tbody id="immunizations"></tbody>
+            </table>
           </div>
-        </div>
 
-        <div class="table-wrap" id="vaccination-table">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Vaccine Name</th>
-                <th scope="col">Date Administered</th>
-                <th scope="col">Status/Dose</th>
-              </tr>
-            </thead>
-            <tbody id="immunizations"></tbody>
-          </table>
-        </div>
+          <div class="filter-empty"
+               id="filter-empty"
+               hidden>
 
-        <div class="filter-empty" id="filter-empty" hidden>
-          <p role="status">No matching vaccinations found</p>
-          <button id="clear-filters" type="button">Clear filters</button>
-        </div>
-      </section>
+            <p role="status">
+              No matching vaccinations found
+            </p>
 
-      <section class="card">
-        <h2>Upcoming Vaccinations &amp; Reminders</h2>
-        <ul id="recommendations">
-          <li>Checking for recommendations…</li>
-        </ul>
-        <p class="muted">Check with your healthcare provider to confirm when your next vaccination is due.</p>
-      </section>
-
-      <section class="card">
-        <h2>History of Visits &amp; Reasons</h2>
-        <p id="visits-status" class="muted" role="status">Loading visit history…</p>
-
-        <div class="table-wrap" id="visits-table" hidden>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Date of Visit</th>
-                <th scope="col">Visit Type/Class</th>
-                <th scope="col">Reason for Visit</th>
-              </tr>
-            </thead>
-            <tbody id="visits"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Other Health Summary Details</h2>
-
-        <div class="summary-tabs" role="tablist" aria-label="Health summary categories">
-          <button type="button" role="tab" id="tab-all"
-                  data-category="all" aria-controls="summary-panel"
-                  aria-selected="false" tabindex="-1">All (0)</button>
-          <button type="button" role="tab" id="tab-conditions"
-                  data-category="conditions" aria-controls="summary-panel"
-                  aria-selected="true" tabindex="0">Conditions (0)</button>
-          <button type="button" role="tab" id="tab-allergies"
-                  data-category="allergies" aria-controls="summary-panel"
-                  aria-selected="false" tabindex="-1">Allergies (0)</button>
-          <button type="button" role="tab" id="tab-medications"
-                  data-category="medications" aria-controls="summary-panel"
-                  aria-selected="false" tabindex="-1">Medications (0)</button>
-          <button type="button" role="tab" id="tab-labs"
-                  data-category="labs" aria-controls="summary-panel"
-                  aria-selected="false" tabindex="-1">Labs (0)</button>
-        </div>
-
-        <div class="details" id="summary-panel" role="tabpanel"
-             aria-labelledby="tab-conditions" tabindex="0">
-          <div data-section="conditions">
-            <h3>Conditions</h3>
-            <ul id="problems"></ul>
+            <button id="clear-filters" type="button">
+              Clear filters
+            </button>
           </div>
-          <div data-section="allergies" hidden>
-            <h3>Allergies</h3>
-            <ul id="allergies"></ul>
-          </div>
-          <div data-section="medications" hidden>
-            <h3>Medications</h3>
-            <ul id="medications"></ul>
-          </div>
-          <div data-section="labs" hidden>
-            <h3>Labs</h3>
-            <ul id="results"></ul>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section class="card">
-        <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
-        <p>
-          <button id="share" type="button">Create health link</button>
-        </p>
-        <p id="share-status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <p id="qr" aria-label="QR code for the SMART Health Link"></p>
-      </section>
+      <!-- Upcoming vaccinations and reminders -->
+
+      <div class="dashboard-panel"
+           id="section-1"
+           role="tabpanel"
+           aria-labelledby="nav-1"
+           tabindex="0"
+           hidden>
+
+        <section class="card">
+          <h2>Upcoming Vaccinations &amp; Reminders</h2>
+
+          <ul id="recommendations">
+            <li>Checking for recommendations…</li>
+          </ul>
+
+          <p class="muted">
+            Check with your healthcare provider to confirm when your next vaccination is due.
+          </p>
+        </section>
+      </div>
+
+      <!-- History of visits -->
+
+      <div class="dashboard-panel"
+           id="section-2"
+           role="tabpanel"
+           aria-labelledby="nav-2"
+           tabindex="0"
+           hidden>
+
+        <section class="card">
+          <h2>History of Visits &amp; Reasons</h2>
+
+          <p id="visits-status"
+             class="muted"
+             role="status">
+            Loading visit history…
+          </p>
+
+          <div class="table-wrap"
+               id="visits-table"
+               hidden>
+
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date of Visit</th>
+                  <th scope="col">Visit Type/Class</th>
+                  <th scope="col">Reason for Visit</th>
+                </tr>
+              </thead>
+
+              <tbody id="visits"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Other health summary details -->
+
+      <div class="dashboard-panel"
+           id="section-3"
+           role="tabpanel"
+           aria-labelledby="nav-3"
+           tabindex="0"
+           hidden>
+
+        <section class="card">
+          <h2>Other Health Summary Details</h2>
+
+          <div class="summary-tabs"
+               role="tablist"
+               aria-label="Health summary categories">
+
+            <button type="button"
+                    role="tab"
+                    id="tab-all"
+                    data-category="all"
+                    aria-controls="summary-panel"
+                    aria-selected="false"
+                    tabindex="-1">
+              All (0)
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    id="tab-conditions"
+                    data-category="conditions"
+                    aria-controls="summary-panel"
+                    aria-selected="true"
+                    tabindex="0">
+              Conditions (0)
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    id="tab-allergies"
+                    data-category="allergies"
+                    aria-controls="summary-panel"
+                    aria-selected="false"
+                    tabindex="-1">
+              Allergies (0)
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    id="tab-medications"
+                    data-category="medications"
+                    aria-controls="summary-panel"
+                    aria-selected="false"
+                    tabindex="-1">
+              Medications (0)
+            </button>
+
+            <button type="button"
+                    role="tab"
+                    id="tab-labs"
+                    data-category="labs"
+                    aria-controls="summary-panel"
+                    aria-selected="false"
+                    tabindex="-1">
+              Labs (0)
+            </button>
+          </div>
+
+          <div class="details"
+               id="summary-panel"
+               role="tabpanel"
+               aria-labelledby="tab-conditions"
+               tabindex="0">
+
+            <div data-section="conditions">
+              <h3>Conditions</h3>
+              <ul id="problems"></ul>
+            </div>
+
+            <div data-section="allergies" hidden>
+              <h3>Allergies</h3>
+              <ul id="allergies"></ul>
+            </div>
+
+            <div data-section="medications" hidden>
+              <h3>Medications</h3>
+              <ul id="medications"></ul>
+            </div>
+
+            <div data-section="labs" hidden>
+              <h3>Labs</h3>
+              <ul id="results"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SMART Health Link sharing -->
+
+      <div class="dashboard-panel"
+           id="section-4"
+           role="tabpanel"
+           aria-labelledby="nav-4"
+           tabindex="0"
+           hidden>
+
+        <section class="card">
+          <h2>SMART Health Link</h2>
+
+          <p class="muted">
+            Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.
+          </p>
+
+          <p>
+            <button id="share" type="button">
+              Create health link
+            </button>
+          </p>
+
+          <p id="share-status" class="muted"></p>
+
+          <textarea id="share-link"
+                    hidden
+                    readonly></textarea>
+
+          <p id="qr"
+             aria-label="QR code for the SMART Health Link"></p>
+        </section>
+      </div>
     </section>
 
     <p id="error" class="error" hidden></p>
@@ -326,7 +818,12 @@
 
   <script>
     var params = new URLSearchParams(location.search);
-    var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
+
+    var cameBackFromAuth =
+      params.has("code") ||
+      params.has("error") ||
+      params.has("state");
+
     var summary = null;
 
     FHIR.oauth2.ready()
@@ -336,21 +833,25 @@
         if (cameBackFromAuth) showError(error);
       });
 
-    document.getElementById("sign-out").addEventListener("click", function (event) {
-      event.preventDefault();
-      sessionStorage.clear();
-      location.replace("./index.html");
-    });
-
-    document.getElementById("share").addEventListener("click", function () {
-      createHealthLink(summary).catch(function (error) {
-        document.getElementById("share-status").textContent = error.message || String(error);
+    document.getElementById("sign-out")
+      .addEventListener("click", function (event) {
+        event.preventDefault();
+        sessionStorage.clear();
+        location.replace("./index.html");
       });
-    });
+
+    document.getElementById("share")
+      .addEventListener("click", function () {
+        createHealthLink(summary).catch(function (error) {
+          document.getElementById("share-status").textContent =
+            error.message || String(error);
+        });
+      });
 
     // Read the IPS sections for the signed-in patient.
     function loadSummary(client) {
       var id = client.patient.id;
+
       return Promise.all([
         client.patient.read(),
         search(client, "Condition", id),
@@ -369,41 +870,63 @@
           results: rows[5],
           recommendations: rows[6]
         };
+
         loadVisits(client, id);
+
         return summary;
       });
     }
 
     function search(client, type, patientId) {
-      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
+      return client.request(
+        type + "?patient=" +
+        encodeURIComponent(patientId) +
+        "&_count=20"
+      )
         .then(function (bundle) {
-          return ((bundle && bundle.entry) || []).map(function (entry) {
-            return entry.resource;
-          }).filter(Boolean);
+          return ((bundle && bundle.entry) || [])
+            .map(function (entry) {
+              return entry.resource;
+            })
+            .filter(Boolean);
         })
-        .catch(function () { return []; });
+        .catch(function () {
+          return [];
+        });
     }
 
     function showSummary(data) {
-      document.getElementById("signed-out").hidden = true;
+      document.getElementById("welcome-screen").hidden = true;
+      document.getElementById("dashboard-header").hidden = false;
       document.getElementById("record").hidden = false;
       document.getElementById("sign-out-box").hidden = false;
+
       var patient = data.patient;
 
       showDemographics(patient);
 
+      initializeDashboardTabs();
+
       // Initialize the vaccination filters with the complete fetched list.
       initializeVaccinationFilters(data.immunizations);
 
-      var recommendations = (data.recommendations || []).reduce(function (all, resource) {
-        return all.concat(resource.recommendation || []);
-      }, []);
+      var recommendations = (data.recommendations || [])
+        .reduce(function (all, resource) {
+          return all.concat(resource.recommendation || []);
+        }, []);
 
       fillList("recommendations", recommendations, function (item) {
-        var vaccine = (item.vaccineCode || []).map(codeText).filter(Boolean).join(", ") || "Vaccination";
-        var dates = (item.dateCriterion || []).map(function (criterion) {
-          return (codeText(criterion.code) || "Date") + ": " + formatDate(criterion.value);
-        });
+        var vaccine = (item.vaccineCode || [])
+          .map(codeText)
+          .filter(Boolean)
+          .join(", ") || "Vaccination";
+
+        var dates = (item.dateCriterion || [])
+          .map(function (criterion) {
+            return (codeText(criterion.code) || "Date") +
+              ": " + formatDate(criterion.value);
+          });
+
         return [
           vaccine,
           item.description,
@@ -419,43 +942,117 @@
       fillList("problems", data.problems, function (item) {
         return codeText(item.code);
       });
+
       fillList("allergies", data.allergies, function (item) {
         return codeText(item.code);
       });
+
       fillList("medications", data.medications, medicationName);
       fillList("results", data.results, resultLine);
 
       initializeSummaryTabs(data);
     }
 
-    function showDemographics(patient) {
-      document.getElementById("identity").textContent = formatName(patient);
-      document.getElementById("birth-date").textContent =
-        patient.birthDate ? formatDate(patient.birthDate) : "Not recorded";
-      document.getElementById("patient-age").textContent = patientAge(patient.birthDate);
-      document.getElementById("patient-gender").textContent = patient.gender || "Not recorded";
+    // Primary dashboard navigation.
+    function initializeDashboardTabs() {
+      var tabs = Array.from(
+        document.querySelectorAll(".dashboard-nav [role='tab']")
+      );
 
-      var contacts = (patient.telecom || []).filter(function (contact) {
-        return contact.value;
-      }).sort(function (a, b) {
-        return Number(b.system === "phone") - Number(a.system === "phone");
-      }).map(function (contact) {
-        return (contact.system ? contact.system + ": " : "") + contact.value;
+      function selectTab(tab, focus) {
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+
+          item.setAttribute(
+            "aria-selected",
+            String(selected)
+          );
+
+          item.tabIndex = selected ? 0 : -1;
+
+          document.getElementById(
+            item.getAttribute("aria-controls")
+          ).hidden = !selected;
+        });
+
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.onclick = function () {
+          selectTab(tab, false);
+        };
+
+        tab.onkeydown = function (event) {
+          var next;
+
+          if (event.key === "ArrowRight") {
+            next = (index + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft") {
+            next = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            next = 0;
+          } else if (event.key === "End") {
+            next = tabs.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          selectTab(tabs[next], true);
+        };
       });
+
+      selectTab(tabs[0], false);
+    }
+
+    function showDemographics(patient) {
+      document.getElementById("identity").textContent =
+        formatName(patient);
+
+      document.getElementById("birth-date").textContent =
+        patient.birthDate
+          ? formatDate(patient.birthDate)
+          : "Not recorded";
+
+      document.getElementById("patient-age").textContent =
+        patientAge(patient.birthDate);
+
+      document.getElementById("patient-gender").textContent =
+        patient.gender || "Not recorded";
+
+      var contacts = (patient.telecom || [])
+        .filter(function (contact) {
+          return contact.value;
+        })
+        .sort(function (a, b) {
+          return Number(b.system === "phone") -
+            Number(a.system === "phone");
+        })
+        .map(function (contact) {
+          return (contact.system ? contact.system + ": " : "") +
+            contact.value;
+        });
 
       document.getElementById("patient-contact").textContent =
         contacts.join(" · ") || "Not recorded";
 
-      var addresses = (patient.address || []).map(function (address) {
-        return [address.city, address.state].filter(Boolean).join(", ");
-      }).filter(Boolean);
+      var addresses = (patient.address || [])
+        .map(function (address) {
+          return [address.city, address.state]
+            .filter(Boolean)
+            .join(", ");
+        })
+        .filter(Boolean);
 
       document.getElementById("patient-address").textContent =
         addresses.join(" · ") || "Not recorded";
     }
 
     function patientAge(birthDate) {
-      var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthDate || "");
+      var match = /^(\d{4})-(\d{2})-(\d{2})$/
+        .exec(birthDate || "");
+
       if (!match) return "Not recorded";
 
       var today = new Date();
@@ -463,8 +1060,13 @@
       var month = Number(match[2]) - 1;
       var day = Number(match[3]);
 
-      if (today.getMonth() < month ||
-          (today.getMonth() === month && today.getDate() < day)) {
+      if (
+        today.getMonth() < month ||
+        (
+          today.getMonth() === month &&
+          today.getDate() < day
+        )
+      ) {
         age--;
       }
 
@@ -476,13 +1078,20 @@
       var table = document.getElementById("visits-table");
       var body = document.getElementById("visits");
 
-      client.request("Encounter?patient=" + encodeURIComponent(patientId) + "&_count=20")
+      client.request(
+        "Encounter?patient=" +
+        encodeURIComponent(patientId) +
+        "&_count=20"
+      )
         .then(function (bundle) {
-          var visits = ((bundle && bundle.entry) || []).map(function (entry) {
-            return entry.resource;
-          }).filter(function (resource) {
-            return resource && resource.resourceType === "Encounter";
-          });
+          var visits = ((bundle && bundle.entry) || [])
+            .map(function (entry) {
+              return entry.resource;
+            })
+            .filter(function (resource) {
+              return resource &&
+                resource.resourceType === "Encounter";
+            });
 
           body.textContent = "";
 
@@ -493,14 +1102,26 @@
 
           visits.forEach(function (visit) {
             var date = visit.period && visit.period.start;
-            var type = (visit.type || []).map(codeText).filter(Boolean).join(", ");
-            var visitClass = visit.class && (visit.class.display || visit.class.code);
-            var reason = (visit.reasonCode || []).map(codeText).filter(Boolean).join(", ") || type;
+
+            var type = (visit.type || [])
+              .map(codeText)
+              .filter(Boolean)
+              .join(", ");
+
+            var visitClass = visit.class &&
+              (visit.class.display || visit.class.code);
+
+            var reason = (visit.reasonCode || [])
+              .map(codeText)
+              .filter(Boolean)
+              .join(", ") || type;
+
             var row = body.insertRow();
 
             [
               formatDate(date),
-              [type, visitClass].filter(Boolean).join(" · ") || "Not recorded",
+              [type, visitClass].filter(Boolean).join(" · ") ||
+                "Not recorded",
               reason || "Not recorded"
             ].forEach(function (value) {
               row.insertCell().textContent = value;
@@ -511,14 +1132,22 @@
           table.hidden = false;
         })
         .catch(function () {
-          status.textContent = "Visit history is unavailable for this sign-in.";
+          status.textContent =
+            "Visit history is unavailable for this sign-in.";
         });
     }
 
+    // Health summary category sub-tabs.
     function initializeSummaryTabs(data) {
-      var tabs = Array.from(document.querySelectorAll(".summary-tabs [role='tab']"));
+      var tabs = Array.from(
+        document.querySelectorAll(".summary-tabs [role='tab']")
+      );
+
       var panel = document.getElementById("summary-panel");
-      var sections = Array.from(panel.querySelectorAll("[data-section]"));
+
+      var sections = Array.from(
+        panel.querySelectorAll("[data-section]")
+      );
 
       var counts = {
         conditions: (data.problems || []).length,
@@ -527,9 +1156,10 @@
         labs: (data.results || []).length
       };
 
-      counts.all = Object.values(counts).reduce(function (total, count) {
-        return total + count;
-      }, 0);
+      counts.all = Object.values(counts)
+        .reduce(function (total, count) {
+          return total + count;
+        }, 0);
 
       var labels = {
         all: "All",
@@ -544,12 +1174,19 @@
 
         tabs.forEach(function (item) {
           var selected = item === tab;
-          item.setAttribute("aria-selected", String(selected));
+
+          item.setAttribute(
+            "aria-selected",
+            String(selected)
+          );
+
           item.tabIndex = selected ? 0 : -1;
         });
 
         sections.forEach(function (section) {
-          section.hidden = category !== "all" && section.dataset.section !== category;
+          section.hidden =
+            category !== "all" &&
+            section.dataset.section !== category;
         });
 
         panel.setAttribute("aria-labelledby", tab.id);
@@ -559,7 +1196,9 @@
 
       tabs.forEach(function (tab, index) {
         var category = tab.dataset.category;
-        tab.textContent = labels[category] + " (" + counts[category] + ")";
+
+        tab.textContent =
+          labels[category] + " (" + counts[category] + ")";
 
         tab.onclick = function () {
           selectTab(tab, false);
@@ -585,12 +1224,17 @@
         };
       });
 
-      selectTab(document.getElementById("tab-conditions"), false);
+      selectTab(
+        document.getElementById("tab-conditions"),
+        false
+      );
     }
 
     function formatDate(value) {
       if (!value) return "Not recorded";
+
       var match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+
       if (!match) return value;
 
       var date = new Date(Date.UTC(
@@ -610,15 +1254,26 @@
     // Extract the year from a FHIR Immunization occurrence.
     // Preserve the recorded date without converting its time zone.
     function immunizationYear(item) {
-      var occurrence = item.occurrenceDateTime || item.occurrenceString || "";
+      var occurrence =
+        item.occurrenceDateTime ||
+        item.occurrenceString ||
+        "";
+
       var match = /^\s*(\d{4})(?:-|$)/.exec(occurrence);
+
       return match ? match[1] : "";
     }
 
     function initializeVaccinationFilters(items) {
-      var searchBox = document.getElementById("vaccine-search");
-      var yearSelect = document.getElementById("vaccine-year");
-      var clearButton = document.getElementById("clear-filters");
+      var searchBox =
+        document.getElementById("vaccine-search");
+
+      var yearSelect =
+        document.getElementById("vaccine-year");
+
+      var clearButton =
+        document.getElementById("clear-filters");
+
       var records = items || [];
 
       var years = Array.from(new Set(
@@ -643,17 +1298,28 @@
 
         // Filter a separate array so the IPS retains all records.
         var filtered = records.filter(function (item) {
-          var vaccineName = (codeText(item.vaccineCode) || "").toLowerCase();
-          var matchesName = !query || vaccineName.includes(query);
-          var matchesYear = !selectedYear || immunizationYear(item) === selectedYear;
+          var vaccineName =
+            (codeText(item.vaccineCode) || "").toLowerCase();
+
+          var matchesName =
+            !query || vaccineName.includes(query);
+
+          var matchesYear =
+            !selectedYear ||
+            immunizationYear(item) === selectedYear;
 
           return matchesName && matchesYear;
         });
 
-        var noMatches = filtered.length === 0 && Boolean(query || selectedYear);
+        var noMatches =
+          filtered.length === 0 &&
+          Boolean(query || selectedYear);
 
-        document.getElementById("vaccination-table").hidden = noMatches;
-        document.getElementById("filter-empty").hidden = !noMatches;
+        document.getElementById("vaccination-table").hidden =
+          noMatches;
+
+        document.getElementById("filter-empty").hidden =
+          !noMatches;
 
         if (!noMatches) {
           showImmunizations(filtered);
@@ -669,6 +1335,11 @@
         applyFilters();
         searchBox.focus();
       };
+
+      document.getElementById("reset-vaccine-filters").onclick =
+        function () {
+          clearButton.click();
+        };
 
       applyFilters();
     }
@@ -686,18 +1357,27 @@
 
       items.forEach(function (item) {
         var row = body.insertRow();
-        var occurrence = item.occurrenceDateTime || item.occurrenceString;
+
+        var occurrence =
+          item.occurrenceDateTime ||
+          item.occurrenceString;
+
         var dose = item.protocolApplied || [];
 
         var doses = dose.map(function (protocol) {
-          var number = protocol.doseNumberPositiveInt || protocol.doseNumberString;
+          var number =
+            protocol.doseNumberPositiveInt ||
+            protocol.doseNumberString;
+
           return number ? "Dose " + number : "";
         }).filter(Boolean);
 
         [
           codeText(item.vaccineCode) || "Vaccine not recorded",
           formatDate(occurrence),
-          [item.status || "Status not recorded"].concat(doses).join(" · ")
+          [item.status || "Status not recorded"]
+            .concat(doses)
+            .join(" · ")
         ].forEach(function (value) {
           row.insertCell().textContent = value;
         });
@@ -727,7 +1407,10 @@
       var status = document.getElementById("share-status");
       status.textContent = "Encrypting the summary…";
 
-      var jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
+      var jose = await import(
+        "https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm"
+      );
+
       var bundle = ipsBundle(data);
       var keyBytes = crypto.getRandomValues(new Uint8Array(32));
       var key = base64url(keyBytes);
@@ -744,20 +1427,30 @@
 
       status.textContent = "Hosting the encrypted file…";
 
-      var created = await fetch("https://api.vaxx.link/api/shl", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: "{}"
-      });
+      var created = await fetch(
+        "https://api.vaxx.link/api/shl",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json"
+          },
+          body: "{}"
+        }
+      );
 
       if (!created.ok) {
-        throw new Error("Could not create a health link (" + created.status + ").");
+        throw new Error(
+          "Could not create a health link (" +
+          created.status + ")."
+        );
       }
 
       var shl = await created.json();
 
       var uploaded = await fetch(
-        "https://api.vaxx.link/api/shl/" + encodeURIComponent(shl.id) + "/file",
+        "https://api.vaxx.link/api/shl/" +
+        encodeURIComponent(shl.id) +
+        "/file",
         {
           method: "POST",
           headers: {
@@ -769,7 +1462,10 @@
       );
 
       if (!uploaded.ok) {
-        throw new Error("Could not host the encrypted summary (" + uploaded.status + ").");
+        throw new Error(
+          "Could not host the encrypted summary (" +
+          uploaded.status + ")."
+        );
       }
 
       var payload = {
@@ -778,19 +1474,24 @@
         label: "International Patient Summary"
       };
 
-      var shlink = "shlink:/" + base64url(JSON.stringify(payload));
-      var viewer = "https://viewer.tcpdev.org/shlink.html#" + shlink;
+      var shlink =
+        "shlink:/" + base64url(JSON.stringify(payload));
+
+      var viewer =
+        "https://viewer.tcpdev.org/shlink.html#" + shlink;
 
       var box = document.getElementById("share-link");
       box.hidden = false;
       box.value = viewer;
 
       await drawQr(viewer);
+
       status.textContent = "Scan this code, or copy the link.";
     }
 
     function drawQr(text) {
       var holder = document.getElementById("qr");
+
       holder.style.display = "block";
       holder.textContent = "";
 
@@ -802,8 +1503,11 @@
       });
     }
 
+    // Build the IPS using the complete fetched summary.
+    // Dashboard tabs and vaccine filters do not modify these arrays.
     function ipsBundle(data) {
       var patient = data.patient;
+
       var entries = [entry(patient)];
       var problems = data.problems.map(entry);
       var allergies = data.allergies.map(entry);
@@ -812,20 +1516,37 @@
       var results = data.results.map(entry);
 
       entries = entries.concat(
-        problems, allergies, medications, immunizations, results
+        problems,
+        allergies,
+        medications,
+        immunizations,
+        results
       );
 
       var composition = {
         resourceType: "Composition",
         status: "final",
-        type: loinc("60591-5", "Patient summary Document"),
-        subject: { reference: "urn:uuid:" + patient.id },
+        type: loinc(
+          "60591-5",
+          "Patient summary Document"
+        ),
+        subject: {
+          reference: "urn:uuid:" + patient.id
+        },
         date: new Date().toISOString(),
         title: "International Patient Summary",
-        author: [{ display: "VaxTrack" }],
+        author: [
+          {
+            display: "VaxTrack"
+          }
+        ],
         section: [
           section("Problems", "11450-4", problems),
-          section("Allergies and intolerances", "48765-2", allergies),
+          section(
+            "Allergies and intolerances",
+            "48765-2",
+            allergies
+          ),
           section("Medications", "10160-0", medications),
           section("Immunizations", "11369-6", immunizations),
           section("Results", "30954-2", results)
@@ -843,7 +1564,10 @@
     }
 
     function entry(resource) {
-      if (!resource.id) resource.id = crypto.randomUUID();
+      if (!resource.id) {
+        resource.id = crypto.randomUUID();
+      }
+
       return {
         fullUrl: "urn:uuid:" + resource.id,
         resource: resource
@@ -858,10 +1582,14 @@
 
       if (entries.length) {
         section.entry = entries.map(function (item) {
-          return { reference: item.fullUrl };
+          return {
+            reference: item.fullUrl
+          };
         });
       } else {
-        section.emptyReason = { text: "No information available" };
+        section.emptyReason = {
+          text: "No information available"
+        };
       }
 
       return section;
@@ -880,13 +1608,20 @@
     function codeText(codeable) {
       if (!codeable) return "";
       if (codeable.text) return codeable.text;
+
       var coding = (codeable.coding || [])[0];
-      return (coding && (coding.display || coding.code)) || "";
+
+      return (
+        coding && (coding.display || coding.code)
+      ) || "";
     }
 
     function medicationName(resource) {
       return codeText(resource.medicationCodeableConcept)
-        || (resource.medicationReference && resource.medicationReference.display)
+        || (
+          resource.medicationReference &&
+          resource.medicationReference.display
+        )
         || "Medication";
     }
 
@@ -895,15 +1630,22 @@
       var quantity = resource.valueQuantity;
 
       if (quantity && quantity.value != null) {
-        return name + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
+        return name + ": " + quantity.value +
+          (quantity.unit ? " " + quantity.unit : "");
       }
 
-      if (resource.valueString) return name + ": " + resource.valueString;
+      if (resource.valueString) {
+        return name + ": " + resource.valueString;
+      }
+
       return name;
     }
 
     function formatName(patient) {
-      var names = Array.isArray(patient.name) ? patient.name : [];
+      var names = Array.isArray(patient.name)
+        ? patient.name
+        : [];
+
       var name = names.filter(function (item) {
         return item.use === "official";
       })[0] || names[0];
@@ -911,8 +1653,13 @@
       if (!name) return "Name not recorded";
       if (name.text) return name.text;
 
-      var given = Array.isArray(name.given) ? name.given.join(" ") : "";
-      return (given + " " + (name.family || "")).trim() || "Name not recorded";
+      var given = Array.isArray(name.given)
+        ? name.given.join(" ")
+        : "";
+
+      return (
+        given + " " + (name.family || "")
+      ).trim() || "Name not recorded";
     }
 
     function base64url(value) {
@@ -921,6 +1668,7 @@
         : value;
 
       var binary = "";
+
       bytes.forEach(function (byte) {
         binary += String.fromCharCode(byte);
       });
@@ -934,7 +1682,8 @@
     function showError(error) {
       var node = document.getElementById("error");
       node.hidden = false;
-      node.textContent = (error && error.message) || String(error);
+      node.textContent =
+        (error && error.message) || String(error);
     }
   </script>
 </body>
