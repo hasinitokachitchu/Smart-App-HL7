@@ -37,8 +37,8 @@
       // Public client. The sandbox does not require a registered secret.
       clientId: "my_web_app",
 
-      // Keep the existing sandbox-compatible scopes.
-      scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
+      // Read-only scopes for all VaxTrack FHIR queries.
+      scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read patient/Encounter.read patient/ImmunizationRecommendation.read",
 
       // Relative URL keeps the redirect compatible with GitHub Pages.
       redirectUri: "index.html",
