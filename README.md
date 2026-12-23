@@ -1,14 +1,14 @@
 # VaxTrack — Patient-Facing Vaccination Dashboard
 
-- **Live App (Launch URL):** [https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html)
-- **App Home (OAuth Redirect Target):** [https://hasinitokachitchu.github.io/Smart-App-HL7/](https://hasinitokachitchu.github.io/Smart-App-HL7/)
-- **GitHub Repository:** [https://github.com/hasinitokachitchu/Smart-App-HL7](https://github.com/hasinitokachitchu/Smart-App-HL7)
+- **Live App (Launch URL):** https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html
+- **App Home (OAuth Redirect Target):** https://hasinitokachitchu.github.io/Smart-App-HL7/
+- **GitHub Repository:** https://github.com/hasinitokachitchu/Smart-App-HL7
 
 ---
 
 ## Launch & Testing Instructions
 
-1. Open the launch page directly at [https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html).
+1. Open the launch page directly at https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html
 2. You will be redirected automatically to the **SMART Health IT R4 Sandbox** patient picker.
 3. Select a synthetic demo patient (for example, **Abdel Koop**) and click **Select**, then **Approve** on the consent screen.
 4. Look for the **VaxTrack — Vaccination dashboard** header along with the patient's demographics card and **My Vaccination Records** table at the top of the screen—this confirms you are signed in.
