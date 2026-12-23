@@ -28,11 +28,11 @@ FHIR Data Retrieval and Use
 
 VaxTrack queries standard HL7 FHIR R4 resources for the authenticated patient using the fhirclient JavaScript library:
 
-FHIR Resource	Example Request	How VaxTrack Uses the Response
-Patient
-	GET /Patient/{id}	Displays the patient's full name and date of birth at the top of the dashboard and populates the Patient entry in the IPS Bundle.
-Immunization
-	GET /Immunization?patient={id}	Populates the primary My Vaccination Records table (Vaccine Name, formatted Date Administered, and Status/Dose), populates the dynamic Year filter dropdown, and adds immunization entries to the IPS Bundle.
+FHIR Resource	Example Request 	How VaxTrack Uses the Response
+Patient        GET /Patient/{id}	Displays the patient's full name and date of 									birth at the top of the dashboard and 											populates the Patient entry in the IPS Bundle.
+Immunization 	GET /Immunization?  Populates the primary My Vaccination Records 				patient={id}		table (Vaccine Name, formatted Date 											Administered, and Status/Dose), populates the 									dynamic Year filter dropdown, and adds 											immunization entries to the IPS Bundle.
+					
+				
 ImmunizationRecommendation
 	GET /ImmunizationRecommendation?patient={id}	Populates Upcoming Vaccinations & Reminders when supported and authorized by the FHIR server, or displays a clear empty state with provider follow-up guidance.
 Condition
