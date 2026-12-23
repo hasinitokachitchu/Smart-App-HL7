@@ -32,6 +32,59 @@
     .error { color: #8a1f1f; }
     #qr { display: none; margin-top: .75rem; }
     :focus-visible { outline: 3px solid #168278; outline-offset: 3px; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f2f6f7;
+      border: 1px solid #d4e1e4;
+      border-radius: 10px;
+    }
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+    .filter-field.search-field {
+      flex: 1 1 15rem;
+    }
+    .filter-field.year-field {
+      flex: 0 1 10rem;
+    }
+    .filter-field label {
+      font-size: .9rem;
+      font-weight: 600;
+      color: #43636d;
+    }
+    .filter-field input,
+    .filter-field select {
+      width: 100%;
+      min-height: 2.6rem;
+      padding: .55rem .7rem;
+      border: 1px solid #b8cdd1;
+      border-radius: 8px;
+      background: white;
+      color: #18333d;
+      font: inherit;
+    }
+    .filter-empty {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background: #f2f6f7;
+      border-radius: 10px;
+      margin-top: .75rem;
+    }
+    .filter-empty p {
+      margin: 0 0 .75rem;
+    }
+    @media (max-width: 480px) {
+      .filter-field.year-field {
+        flex: 1 1 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -56,7 +109,27 @@
 
       <section class="card featured">
         <h2>My Vaccination Records</h2>
-        <div class="table-wrap">
+
+        <div class="filter-bar" role="group" aria-label="Filter vaccination records">
+          <div class="filter-field search-field">
+            <label for="vaccine-search">Vaccine name</label>
+            <input
+              type="search"
+              id="vaccine-search"
+              placeholder="Search by vaccine name..."
+              autocomplete="off"
+              aria-controls="immunizations"
+            >
+          </div>
+          <div class="filter-field year-field">
+            <label for="vaccine-year">Year</label>
+            <select id="vaccine-year" aria-controls="immunizations">
+              <option value="">All Years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="vaccination-table">
           <table>
             <thead>
               <tr>
@@ -67,6 +140,11 @@
             </thead>
             <tbody id="immunizations"></tbody>
           </table>
+        </div>
+
+        <div class="filter-empty" id="filter-empty" hidden>
+          <p role="status">No matching vaccinations found</p>
+          <button id="clear-filters" type="button">Clear filters</button>
         </div>
       </section>
 
@@ -168,7 +246,8 @@
       document.getElementById("birth-date").textContent =
         "Date of birth: " + formatDate(patient.birthDate);
 
-      showImmunizations(data.immunizations);
+      // Initialize the vaccination filters with the complete fetched list.
+      initializeVaccinationFilters(data.immunizations);
 
       var recommendations = (data.recommendations || []).reduce(function (all, resource) {
         return all.concat(resource.recommendation || []);
@@ -218,6 +297,74 @@
         year: "numeric",
         timeZone: "UTC"
       }).format(date);
+    }
+
+    // Extract the year from a FHIR Immunization occurrence.
+    // Preserve the recorded date without converting its time zone.
+    function immunizationYear(item) {
+      var occurrence = item.occurrenceDateTime || item.occurrenceString || "";
+      var match = /^\s*(\d{4})(?:-|$)/.exec(occurrence);
+      return match ? match[1] : "";
+    }
+
+    function initializeVaccinationFilters(items) {
+      var searchBox = document.getElementById("vaccine-search");
+      var yearSelect = document.getElementById("vaccine-year");
+      var clearButton = document.getElementById("clear-filters");
+      var records = items || [];
+
+      // Populate unique years, newest first.
+      var years = Array.from(new Set(
+        records.map(immunizationYear).filter(Boolean)
+      )).sort(function (a, b) {
+        return Number(b) - Number(a);
+      });
+
+      // Reset the dropdown if the dashboard is initialized again.
+      yearSelect.textContent = "";
+      yearSelect.add(new Option("All Years", ""));
+
+      years.forEach(function (year) {
+        yearSelect.add(new Option(year, year));
+      });
+
+      searchBox.value = "";
+      yearSelect.value = "";
+
+      function applyFilters() {
+        var query = searchBox.value.trim().toLowerCase();
+        var selectedYear = yearSelect.value;
+
+        // Filter a separate array so the IPS retains all records.
+        var filtered = records.filter(function (item) {
+          var vaccineName = (codeText(item.vaccineCode) || "").toLowerCase();
+          var matchesName = !query || vaccineName.includes(query);
+          var matchesYear = !selectedYear || immunizationYear(item) === selectedYear;
+
+          return matchesName && matchesYear;
+        });
+
+        var noMatches = filtered.length === 0 && Boolean(query || selectedYear);
+
+        document.getElementById("vaccination-table").hidden = noMatches;
+        document.getElementById("filter-empty").hidden = !noMatches;
+
+        if (!noMatches) {
+          showImmunizations(filtered);
+        }
+      }
+
+      searchBox.oninput = applyFilters;
+      yearSelect.onchange = applyFilters;
+
+      clearButton.onclick = function () {
+        searchBox.value = "";
+        yearSelect.value = "";
+        applyFilters();
+        searchBox.focus();
+      };
+
+      applyFilters();
     }
 
     function showImmunizations(items) {
