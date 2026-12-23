@@ -1,8 +1,8 @@
 # VaxTrack — Patient-Facing Vaccination Dashboard
 
-* **Live App (Launch URL):** [hasinitokachitchu.github.io/Smart-App-HL7/launch.html](https://github.io)
-* **App Home (OAuth Redirect Target):** [hasinitokachitchu.github.io/Smart-App-HL7/](https://github.io) 
-* **GitHub Repository:** (https://github.com/hasinitokachitchu/Smart-App-HL7)
+* **Live App (Launch URL):** https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html
+* **App Home (OAuth Redirect Target):**  https://hasinitokachitchu.github.io/Smart-App-HL7/
+* **GitHub Repository:** https://github.com/hasinitokachitchu/Smart-App-HL7
 ---
 
 ## Launch & Testing Instructions
