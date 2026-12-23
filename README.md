@@ -1,31 +1,80 @@
-# SMART Patient App
+VaxTrack — Patient-Facing Vaccination Dashboard
 
-A patient-facing SMART on FHIR app for GitHub Pages. The patient signs in against the SMART Health IT R4 sandbox. The app builds an International Patient Summary from that record and can create a SMART Health Link for it.
+• Live App (Launch URL): github.io
+• App Home (OAuth Redirect Target): github.io
+• GitHub Repository: github.com
 
-## Files
+Launch & Testing Instructions
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | App home and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
-| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
-| `health.html` | Static hosting smoke check. |
-| `.nojekyll` | Serves the files as-is on GitHub Pages. |
-| `README.md` | Publishing instructions and how to sign in. |
+1. Open the launch page directly at github.io.
+2. You will be redirected automatically to the SMART Health IT R4 Sandbox patient picker.
+3. Select a synthetic demo patient (for example, Abdel Koop) and click Select, then Approve on the consent screen.
+4. Look for the VaxTrack — Vaccination dashboard header along with the patient's name, date of birth, and My Vaccination Records table at the top of the screen—this confirms you are signed in.
+5. First actions to try:
+	• Filter vaccinations: In My Vaccination Records, type a vaccine name into the search box or select a year from the Year dropdown to filter the displayed records, then click Clear filters to restore the full list.
+	• Browse summary tabs: Under Other Health Summary Details, click between the All, Conditions, Allergies, Medications, and Labs tabs to inspect additional clinical records.
+	• Generate a SMART Health Link: Scroll down to the SMART Health Link section and click Create health link. A scannable QR code and SMART Health Link (shlink:/...) will appear, allowing any compatible viewer to inspect the patient's International Patient Summary (IPS).
 
-## Publish and verify
+1. Working App and Clear Purpose
 
-1. Put these files, including `.nojekyll`, at the root of a GitHub project repository and push them to `main`.
-2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
-3. After deployment, open `launch.html` and sign in as a patient. The app opens `index.html` and shows the summary sections. **Create health link** encrypts the summary, hosts it on the public [SHL demo API](https://api.vaxx.link), and shows a QR code you can scan right away.
+• Who it helps: Patients, parents, and caregivers managing vaccination histories across multiple clinics, pharmacies, or schools.
+• Problem it solves: Immunization records are often scattered across different healthcare providers, making it difficult for families to verify past doses, see what may be due next, or share records during new clinic visits without filling out repetitive intake forms.
+• What I built on top of the starter app:
+	• Rebranded and redesigned the interface into VaxTrack, placing the patient's name, date of birth, and My Vaccination Records table at the top of the dashboard with formatted dates (Month Day, Year) and dose/status details.
+	• Added an interactive vaccine search bar and dynamic Year filter (populated from the patient's immunization dates) with a Clear filters reset button that filters the table without altering the underlying summary bundle.
+	• Added an Upcoming Vaccinations & Reminders section that checks for ImmunizationRecommendation entries and displays a clear patient safety reminder ("Check with your healthcare provider to confirm when your next vaccination is due.").
+	• Organized Condition, AllergyIntolerance, MedicationRequest, and Observation resources into interactive category tabs (All, Conditions, Allergies, Medications, Labs) under Other Health Summary Details while preserving full International Patient Summary (IPS) assembly and SMART Health Link QR code sharing.
 
-| Page | Default GitHub Pages URL |
-| --- | --- |
-| App, after sign-in | `https://<owner>.github.io/<repo>/` |
-| Health check | `https://<owner>.github.io/<repo>/health.html` |
-| Patient sign-in | `https://<owner>.github.io/<repo>/launch.html` |
+2. FHIR Data Retrieval and Use
 
-These URLs assume a project site with the default domain. A repository named `<owner>.github.io` publishes at `https://<owner>.github.io/`, with the file paths directly under that root. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+VaxTrack queries standard HL7 FHIR R4 resources for the authenticated patient using the fhirclient JavaScript library:
 
-## Patient sign-in
+FHIR Resource	Example Request	How VaxTrack Uses the Response
+Patient
+	GET /Patient/{id}	Displays the patient's full name and date of birth at the top of the dashboard and populates the Patient entry in the IPS Bundle.
+Immunization
+	GET /Immunization?patient={id}	Populates the primary My Vaccination Records table (Vaccine Name, formatted Date Administered, and Status/Dose), populates the dynamic Year filter dropdown, and adds immunization entries to the IPS Bundle.
+ImmunizationRecommendation
+	GET /ImmunizationRecommendation?patient={id}	Populates Upcoming Vaccinations & Reminders when supported and authorized by the FHIR server, or displays a clear empty state with provider follow-up guidance.
+Condition
+	GET /Condition?patient={id}	Displayed in the Conditions tab under Other Health Summary Details and included in the IPS Bundle.
+AllergyIntolerance
+	GET /AllergyIntolerance?patient={id}	Displayed in the Allergies tab under Other Health Summary Details and included in the IPS Bundle.
+MedicationRequest
+	GET /MedicationRequest?patient={id}	Displayed in the Medications tab under Other Health Summary Details and included in the IPS Bundle.
+Observation
+	GET /Observation?patient={id}&category=laboratory	Displayed in the Labs tab under Other Health Summary Details and included in the IPS Bundle.
 
-`launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/). The scope includes `patient/Patient.read` plus the summary resources (AllergyIntolerance, Condition, MedicationRequest, Immunization, Observation). The sandbox does not implement `Patient/$summary`, so `index.html` assembles the [International Patient Summary](https://hl7.org/fhir/uv/ips/) in the browser. **Create health link** encrypts that document and hosts it on the public [SHL demo API](https://api.vaxx.link), then builds a [SMART Health Link](https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html) you can scan in the [viewer](https://viewer.tcpdev.org/). [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/app-launch.html)
+
+3. SMART Workflow and Settings
+
+• Launch Type: Patient Standalone Launch (launch.html)
+• FHIR Server URL (iss): https://smarthealthit.org (SMART Health IT R4 Sandbox)
+• Client ID: Public standalone client configured in launch.html
+• Redirect URL: https://github.io (index.html)
+• Scopes: launch/patient openid fhirUser patient/Patient.read patient/Immunization.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Observation.read
+
+How Authentication and Token Exchange Work
+
+1. Opening launch.html calls FHIR.oauth2.authorize(...) from the fhirclient (SMART on FHIR JS) library.
+2. fhirclient discovers the sandbox's authorization and token endpoints from .well-known/smart-configuration, generates a PKCE code verifier and challenge, and redirects the user to sign in and approve read-only scopes.
+3. After approval, the sandbox redirects back to index.html with an authorization code. FHIR.oauth2.ready() exchanges that code (along with the PKCE verifier) for a short-lived access token stored in browser session storage, then attaches the bearer token automatically to every FHIR API request.
+
+4. Accurate and Understandable Information
+
+• Missing values: If an individual FHIR resource is missing a field (such as an administration date or dose number), VaxTrack renders a clear fallback label rather than blank or broken text.
+• Empty sections, filters, and unsupported scopes: When a filter returns zero matches, VaxTrack displays "No matching vaccinations found" with a Clear filters button. When the sandbox returns zero records for a clinical category (or does not authorize ImmunizationRecommendation), VaxTrack explicitly indicates that no records were returned by the server so patients understand the view reflects only what is available in that sandbox record.
+• Clinical guidance: The Upcoming Vaccinations & Reminders section explicitly advises patients: "Check with your healthcare provider to confirm when your next vaccination is due."
+
+5. Responsible Development
+
+• Synthetic test data only: All patient demographics, immunizations, and clinical records come strictly from the public SMART Health IT R4 Sandbox synthetic dataset; no real Protected Health Information (PHI) is used.
+• Read-only access: All requested OAuth scopes are strictly .read scopes—VaxTrack never modifies, writes, or deletes data on the FHIR server.
+• No secrets in GitHub or recordings: VaxTrack is a static client-side app using public standalone PKCE authentication; no API keys, passwords, or access tokens are hardcoded in the repository, and session tokens remain strictly in temporary browser session storage.
+
+6. Kill the Clipboard (SMART Health Link & IPS)
+
+VaxTrack directly supports the Kill the Clipboard initiative by letting patients carry and share their vaccination and health summary digitally:
+1. Retrieve & Assemble: When the user clicks Create health link, VaxTrack packages their Patient, Immunization, Condition, AllergyIntolerance, MedicationRequest, and Observation records into a standardized International Patient Summary (IPS) FHIR Document Bundle.
+2. Encrypt & Upload: The app encrypts the IPS Bundle client-side and uploads the encrypted payload to the public SMART Health Link demo hosting service.
+3. Share via QR Code: VaxTrack displays a SMART Health Link (shlink:/...) and QR code containing the decryption key. Scanning the QR code in a compatible viewer retrieves and decrypts the patient's summary automatically—eliminating repetitive paper intake forms at new clinics, pharmacies, or schools.
