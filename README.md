@@ -1,8 +1,8 @@
 VaxTrack — Patient-Facing Vaccination Dashboard
 
-Live App (Launch URL): [github.io](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html)
-App Home (OAuth Redirect Target):  https://hasinitokachitchu.github.io/Smart-App-HL7/
-GitHub Repository: [github.com](https://github.com/hasinitokachitchu/Smart-App-HL7)
+- Live App (Launch URL): [github.io](https://hasinitokachitchu.github.io/Smart-App-HL7/launch.html)
+- App Home (OAuth Redirect Target):  https://hasinitokachitchu.github.io/Smart-App-HL7/
+- GitHub Repository: [github.com](https://github.com/hasinitokachitchu/Smart-App-HL7)
 
 Launch & Testing Instructions
 
@@ -15,17 +15,16 @@ Launch & Testing Instructions
 - Browse summary tabs: Under Other Health Summary Details, click between the All, Conditions, Allergies, Medications, and Labs tabs to inspect additional clinical records.
 - Generate a SMART Health Link: Scroll down to the SMART Health Link section and click Create health link. A scannable QR code and SMART Health Link (shlink:/...) will appear, allowing any compatible viewer to inspect the patient's International Patient Summary (IPS).
 
-1. Working App and Clear Purpose
+Working App and Clear Purpose
+- Who it helps: Patients, parents, and caregivers managing vaccination histories across multiple clinics, pharmacies, or schools.
+- Problem it solves: Immunization records are often scattered across different healthcare providers, making it difficult for families to verify past doses, see what may be due next, or share records during new clinic visits without filling out repetitive intake forms.
+- What I built on top of the starter app:
+  1. Rebranded and redesigned the interface into VaxTrack, placing the patient's name, date of birth, and My Vaccination Records table at the top of the dashboard with formatted dates (Month Day, Year) and dose/status details.
+  2. Added an interactive vaccine search bar and dynamic Year filter (populated from the patient's immunization dates) with a Clear filters reset button that filters the table without altering the underlying summary bundle.
+  3. Added an Upcoming Vaccinations & Reminders section that checks for ImmunizationRecommendation entries and displays a clear patient safety reminder ("Check with your healthcare provider to confirm when your next vaccination is due.").
+  4. Organized Condition, AllergyIntolerance, MedicationRequest, and Observation resources into interactive category tabs (All, Conditions, Allergies, Medications, Labs) under Other Health Summary Details while preserving full International Patient Summary (IPS) assembly and SMART Health Link QR code sharing.
 
-• Who it helps: Patients, parents, and caregivers managing vaccination histories across multiple clinics, pharmacies, or schools.
-• Problem it solves: Immunization records are often scattered across different healthcare providers, making it difficult for families to verify past doses, see what may be due next, or share records during new clinic visits without filling out repetitive intake forms.
-• What I built on top of the starter app:
-	• Rebranded and redesigned the interface into VaxTrack, placing the patient's name, date of birth, and My Vaccination Records table at the top of the dashboard with formatted dates (Month Day, Year) and dose/status details.
-	• Added an interactive vaccine search bar and dynamic Year filter (populated from the patient's immunization dates) with a Clear filters reset button that filters the table without altering the underlying summary bundle.
-	• Added an Upcoming Vaccinations & Reminders section that checks for ImmunizationRecommendation entries and displays a clear patient safety reminder ("Check with your healthcare provider to confirm when your next vaccination is due.").
-	• Organized Condition, AllergyIntolerance, MedicationRequest, and Observation resources into interactive category tabs (All, Conditions, Allergies, Medications, Labs) under Other Health Summary Details while preserving full International Patient Summary (IPS) assembly and SMART Health Link QR code sharing.
-
-2. FHIR Data Retrieval and Use
+FHIR Data Retrieval and Use
 
 VaxTrack queries standard HL7 FHIR R4 resources for the authenticated patient using the fhirclient JavaScript library:
 
